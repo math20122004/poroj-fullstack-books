@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
 const Opcoes = styled.ul`
@@ -17,12 +18,14 @@ const Opcao = styled.li`
     min-width: 120px;
 `
 
-export default function OpcoesHeader({ textoOpcoes }) {
+const textoOpcoes = ['CATEGORIAS', 'ESTANTE', 'FAVORITOS']
+
+export default function OpcoesHeader() {
     return (
         <Opcoes>
           {textoOpcoes.map((textoOpcao) => {
             return (
-              <Opcao><p>{textoOpcao}</p></Opcao>
+              <Link to={`/${textoOpcao.toLowerCase()}`}><Opcao><p>{textoOpcao}</p></Opcao></Link>
             )
           })}
         </Opcoes>

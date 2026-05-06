@@ -1,14 +1,14 @@
 import Input from '../Input'
 import styled from 'styled-components'
-import { useState } from 'react'
-import { livros } from './dadosPesquisa'
+import { useEffect, useState } from 'react'
+import { getLivros } from '../../servicos/livros'
 
 const PesquisaContainer = styled.section`
     background-image: linear-gradient(90deg, #002F52 35%, #326589 165%);
     color: #FFF;
     text-align: center;
     padding: 85px 0;
-    height: 270px;
+    height: 500px;
     width: 100%;
     `
 const Titulo = styled.h2`
@@ -43,6 +43,16 @@ const Resultado = styled.div`
 
 export default function Pesquisa(){
     const [livrosPesquisados, setlivrosPesquisados] = useState([])
+    const [livros, setLivros ] = useState([])
+
+    useEffect(() => {
+        fetchLivros()
+    }, [])
+
+    async function fetchLivros() {
+        const livrosDaApi = await getLivros()
+        setLivros(livrosDaApi)
+    }
 
     return (
         <PesquisaContainer>

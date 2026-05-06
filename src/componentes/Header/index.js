@@ -4,8 +4,9 @@ import IconesHeader from '../IconesHeader'
 import perfil from '../../imagens/perfil.svg'
 import sacola from '../../imagens/sacola.svg'
 import styled from 'styled-components'
+import { Link } from 'react-router-dom';
 
-const textoOpcoes = ['CATEGORIAS', 'MINHA ESTANTE', 'FAVORITOS']
+
 const icones = [perfil, sacola]
 
 const HeaderContainer = styled.header`
@@ -17,8 +18,10 @@ const HeaderContainer = styled.header`
 export default function Header(){
     return (
         <HeaderContainer >
-            <Logo />
-            <OpcoesHeader textoOpcoes = {textoOpcoes}/>
+            <Link to='/'>
+                <Logo />
+            </Link>
+            <OpcoesHeader/>
             <IconesHeader icones = {icones}/>
         </HeaderContainer>
     )
